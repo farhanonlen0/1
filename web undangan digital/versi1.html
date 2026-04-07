@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelita & Ganteng | 1 Desember 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: #d4af77;
+            bottom: -8px;
+            left: 20%;
+        }
+
+        /* Custom Scrollbar */
+        /* Container ucapan secara keseluruhan */
+        #ucapan-container {
+            border-radius: 10px;
+            background-color: #d0d092;
+            max-height: 520px;
+            /* Ubah sesuai kebutuhan (520px ≈ 6-7 card) */
+            overflow-y: auto;
+            padding: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #d4af77 #1a140f;
+        }
+
+
+        /* Scrollbar styling */
+        #ucapan-container::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        #ucapan-container::-webkit-scrollbar-track {
+            background: #1a140f;
+            border-radius: 20px;
+        }
+
+        #ucapan-container::-webkit-scrollbar-thumb {
+            background: #d4af77;
+            border-radius: 20px;
+        }
+
+        #ucapan-container::-webkit-scrollbar-thumb:hover {
+            background: #c19a6b;
+        }
+
+        /* Scroll di dalam setiap card */
+        .custom-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #d4af77 #2a221a;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #d4af77;
+            border-radius: 20px;
+        }
+
+        /* Modal transition */
+        .fixed.inset-0 {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0f0a05] text-[#f5f0e8]">
+
+    <!-- NAVBAR -->
+    <!-- NAVBAR RESPONSIF -->
+    <nav class="fixed top-0 w-full bg-[#0f0a05]/95 backdrop-blur-md z-50 border-b border-[#d4af77]/30">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="title-font text-2xl tracking-widest">Jelita &amp; Ganteng</h1>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+                <a href="#acara" class="hover:text-[#d4af77] transition">Acara</a>
+                <a href="#lokasi" class="hover:text-[#d4af77] transition">Lokasi</a>
+                <a href="#galeri" class="hover:text-[#d4af77] transition">Galeri</a>
+                <a href="#rsvp" class="hover:text-[#d4af77] transition">RSVP</a>
+            </div>
+
+            <!-- Hamburger Button (Mobile) -->
+            <button id="hamburger" class="md:hidden text-3xl text-[#d4af77] focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0f0a05] border-t border-[#d4af77]/30">
+            <div class="flex flex-col text-center py-6 text-lg">
+                <a href="#acara" class="py-4 hover:bg-[#1a140f] transition">Acara</a>
+                <a href="#lokasi" class="py-4 hover:bg-[#1a140f] transition">Lokasi</a>
+                <a href="#galeri" class="py-4 hover:bg-[#1a140f] transition">Galeri</a>
+                <a href="#rsvp" class="py-4 hover:bg-[#1a140f] transition">RSVP</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg h-screen flex items-center justify-center text-center relative">
+        <div class="max-w-4xl mx-auto px-6 pt-20">
+            <p class="text-[#d4af77] tracking-[4px] text-sm mb-2">DENGAN HORMAT KAMI MENGUNDANG</p>
+            <h1 id="nama-hero" class="title-font text-6xl md:text-8xl leading-none mb-6">Jelita &amp; Ganteng</h1>
+            <p id="tanggal-hero" class="text-2xl md:text-3xl text-[#d4af77]">1 Desember 2026</p>
+            <div class="mt-12 flex justify-center">
+                <button onclick="toggleMusic()" id="music-btn"
+                    class="flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-[#d4af77] text-[#d4af77] px-8 py-4 rounded-full transition text-sm uppercase tracking-widest">
+                    <i class="fa-solid fa-play"></i>
+                    <span id="music-text">PUTAR LAGU PERNIKAHAN</span>
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-[#d4af77] animate-bounce">
+            <i class="fa-solid fa-chevron-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- SALAM PEMBUKA -->
+    <section class="py-20 px-6 max-w-3xl mx-auto text-center">
+        <p class="text-lg leading-relaxed text-[#d4af77]">
+            Dengan penuh rasa syukur dan bahagia,<br>
+            kami mengundang Anda untuk hadir di hari bahagia pernikahan kami.
+        </p>
+    </section>
+
+    <!-- MEMPELAI -->
+    <!-- Tambahan: Foto Pengantin Pria & Wanita -->
+    <section class="py-20 bg-[#1a140f] px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="section-title text-4xl title-font text-center mb-12">Mempelai</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="text-center">
+                    <img id="foto-pria" src="" alt="Ganteng"
+                        class="mx-auto rounded-3xl w-full max-w-sm aspect-square object-cover border-8 border-[#d4af77]/30 shadow-2xl">
+                    <p class="mt-6 text-3xl title-font">Ganteng</p>
+                </div>
+                <div class="text-center">
+                    <img id="foto-wanita" src="" alt="Jelita"
+                        class="mx-auto rounded-3xl w-full max-w-sm aspect-square object-cover border-8 border-[#d4af77]/30 shadow-2xl">
+                    <p class="mt-6 text-3xl title-font">Jelita</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="py-16 md:py-20 bg-[#0f0a05] text-center px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="section-title text-3xl md:text-4xl title-font mb-10">Hitung Mundur Hari Bahagia</h2>
+            <div id="countdown" class="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-6 max-w-lg mx-auto">
+                <!-- JS akan isi otomatis -->
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAIL ACARA -->
+    <section id="acara" class="py-20 px-6 bg-[#0f0a05]">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="section-title text-4xl title-font mb-12">Detail Acara</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-[#1a140f] p-8 rounded-3xl">
+                    <h3 class="text-[#d4af77] text-xl mb-4">📅 Tanggal &amp; Waktu</h3>
+                    <p id="tanggal-acara" class="text-3xl font-medium"></p>
+                    <p id="waktu-acara" class="text-2xl text-[#d4af77]"></p>
+                </div>
+                <div class="bg-[#1a140f] p-8 rounded-3xl">
+                    <h3 class="text-[#d4af77] text-xl mb-4">📍 Lokasi</h3>
+                    <p id="lokasi-nama" class="text-2xl"></p>
+                    <p id="alamat" class="text-[#d4af77]"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOKASI & MAPS -->
+    <section id="lokasi" class="py-20 px-6 bg-[#1a140f]">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="section-title text-4xl title-font text-center mb-12">Lokasi Acara</h2>
+            <div id="map-container" class="rounded-3xl overflow-hidden shadow-2xl border border-[#d4af77]/30"></div>
+        </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-title text-4xl title-font text-center mb-12">Galeri Kenangan</h2>
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <!-- SECTION UCAPAN TAMU BARU -->
+    <section class="py-20 px-6 bg-[#0f0a05]">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title text-4xl title-font text-center mb-12">Ucapan & Doa Selamat</h2>
+            <div id="ucapan-container" class="space-y-8"></div>
+        </div>
+    </section>
+
+
+    <!-- RSVP -->
+    <section id="rsvp" class="py-20 px-6 bg-[#1a140f]">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="section-title text-4xl title-font text-center mb-12">Konfirmasi Kehadiran (RSVP)</h2>
+            <form id="rsvp-form" class="space-y-6">
+                <input type="text" id="nama" placeholder="Nama Lengkap" required
+                    class="w-full px-6 py-4 rounded-2xl bg-[#0f0a05] border border-[#d4af77]/30 focus:border-[#d4af77] outline-none">
+                <input type="tel" id="wa" placeholder="Nomor WhatsApp" required
+                    class="w-full px-6 py-4 rounded-2xl bg-[#0f0a05] border border-[#d4af77]/30 focus:border-[#d4af77] outline-none">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <select id="kehadiran"
+                        class="w-full px-6 py-4 rounded-2xl bg-[#0f0a05] border border-[#d4af77]/30 focus:border-[#d4af77]">
+                        <option value="">Kehadiran</option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Tidak Hadir">Tidak Hadir</option>
+                        <option value="Mungkin">Mungkin</option>
+                    </select>
+                    <input type="number" id="jumlah" placeholder="Jumlah Tamu" value="1"
+                        class="w-full px-6 py-4 rounded-2xl bg-[#0f0a05] border border-[#d4af77]/30 focus:border-[#d4af77]">
+                </div>
+
+                <textarea id="ucapan" rows="4" placeholder="Ucapan & Doa Selamat"
+                    class="w-full px-6 py-4 rounded-2xl bg-[#0f0a05] border border-[#d4af77]/30 focus:border-[#d4af77] outline-none"></textarea>
+
+                <button type="submit"
+                    class="w-full py-5 bg-[#d4af77] hover:bg-[#c19a6b] text-[#0f0a05] font-medium text-lg rounded-3xl transition">Kirim
+                    RSVP &amp; Ucapan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 text-center text-[#d4af77]/70 text-sm border-t border-[#d4af77]/20">
+        <p>Made with ❤️ for Jelita &amp; Ganteng</p>
+        <p class="mt-2">Terima kasih telah menjadi bagian dari hari bahagia kami</p>
+    </footer>
+
+    <!-- AUDIO -->
+    <audio id="bg-music" src="Purple Desire - The Grey Room _ Clark Sims.mp3" loop></audio>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwk1aYT4-U1CFUXEhFnb-HJqeN8TbzSBuCxJuRQcYcvFHghTNkH3Y2V6qGm8_nMI0-cJw/exec';
+
+
+
+        // ================== FUNGSI FORMAT TANGGAL ==================
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+
+            if (typeof dateStr === 'string' && dateStr.includes('T')) {
+                if (dateStr.startsWith('1899-12-30')) {
+                    const timePart = dateStr.split('T')[1].split('.')[0];
+                    return timePart.substring(0, 5) + ' WIB';
+                }
+                const dateObj = new Date(dateStr);
+                if (!isNaN(dateObj.getTime())) {
+                    return dateObj.toLocaleDateString('id-ID', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                }
+            }
+            return dateStr;
+        }
+
+        // ================== COUNTDOWN ==================
+        function startCountdown(targetDate) {
+            const countdownEl = document.getElementById('countdown');
+            let target = targetDate;
+            if (target && target.includes('T')) target = target.split('T')[0];
+            const targetTime = new Date(target + 'T00:00:00').getTime();
+
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetTime - now;
+
+                if (distance < 0) {
+                    countdownEl.innerHTML = `<div class="col-span-4 text-3xl">Hari Bahagia Telah Tiba! 🎉</div>`;
+                    clearInterval(timer);
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownEl.innerHTML = `
+          <div class="bg-[#1a140f] p-6 rounded-3xl"><div class="text-5xl font-semibold">${days}</div><div class="text-xs uppercase tracking-widest mt-1">Hari</div></div>
+          <div class="bg-[#1a140f] p-6 rounded-3xl"><div class="text-5xl font-semibold">${hours}</div><div class="text-xs uppercase tracking-widest mt-1">Jam</div></div>
+          <div class="bg-[#1a140f] p-6 rounded-3xl"><div class="text-5xl font-semibold">${minutes}</div><div class="text-xs uppercase tracking-widest mt-1">Menit</div></div>
+          <div class="bg-[#1a140f] p-6 rounded-3xl"><div class="text-5xl font-semibold">${seconds}</div><div class="text-xs uppercase tracking-widest mt-1">Detik</div></div>
+        `;
+            }, 1000);
+        }
+
+        let currentGalleryImages = [];
+        let currentIndex = 0;
+
+        function showModal(url, allImages = []) {
+            currentGalleryImages = allImages.length ? allImages : [url];
+            currentIndex = currentGalleryImages.indexOf(url);
+            if (currentIndex === -1) currentIndex = 0;
+
+            const modal = document.createElement('div');
+            modal.id = 'gallery-modal';
+            modal.className = 'fixed inset-0 bg-black/95 flex items-center justify-center z-[9999]';
+
+            modal.innerHTML = `
+    <div class="relative max-w-5xl w-11/12 mx-auto">
+      <!-- Tombol Close -->
+      <button onclick="closeGalleryModal()" 
+              class="absolute -top-5 -right-5 bg-[#0f0a05] hover:bg-red-600 w-11 h-11 rounded-full flex items-center justify-center text-3xl text-white shadow-xl transition z-10">
+        ✕
+      </button>
+
+      <!-- Gambar Utama -->
+      <div class="relative">
+        <img id="modal-image" 
+             src="${currentGalleryImages[currentIndex]}" 
+             class="w-full max-h-[85vh] object-contain rounded-3xl shadow-2xl" 
+             alt="Gallery Photo">
+
+        <!-- Tombol Previous -->
+        <button onclick="prevImage()" 
+                class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white w-12 h-12 rounded-full flex items-center justify-center text-4xl transition">
+          ◀
+        </button>
+
+        <!-- Tombol Next -->
+        <button onclick="nextImage()" 
+                class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white w-12 h-12 rounded-full flex items-center justify-center text-4xl transition">
+          ▶
+        </button>
+      </div>
+
+      <!-- Indikator -->
+      <div class="text-center mt-6">
+        <span id="image-counter" class="text-[#d4af77] text-lg font-medium">
+          ${currentIndex + 1} / ${currentGalleryImages.length}
+        </span>
+      </div>
+
+      <p class="text-center text-white/50 text-sm mt-3">Gunakan tombol panah atau klik kiri/kanan gambar</p>
+    </div>
+  `;
+
+            // Klik di background untuk close
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    closeGalleryModal();
+                }
+            });
+
+            // Support keyboard arrow keys
+            document.addEventListener('keydown', handleKeyDown);
+
+            document.body.appendChild(modal);
+        }
+
+        // Fungsi navigasi
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % currentGalleryImages.length;
+            updateModalImage();
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
+            updateModalImage();
+        }
+
+        function updateModalImage() {
+            const img = document.getElementById('modal-image');
+            const counter = document.getElementById('image-counter');
+            if (img) img.src = currentGalleryImages[currentIndex];
+            if (counter) counter.textContent = `${currentIndex + 1} / ${currentGalleryImages.length}`;
+        }
+
+        function handleKeyDown(e) {
+            if (!document.getElementById('gallery-modal')) return;
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'Escape') closeGalleryModal();
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            if (modal) {
+                modal.style.opacity = '0';
+                setTimeout(() => {
+                    if (modal.parentNode) modal.parentNode.removeChild(modal);
+                    document.removeEventListener('keydown', handleKeyDown);
+                }, 250);
+            }
+        }
+
+        // Musik        
+        let musicPlaying = false;
+        const audio = document.getElementById('bg-music');
+
+        function toggleMusic() {
+            if (!audio.src) {
+                alert('Link musik belum diisi!');
+                return;
+            }
+
+            if (musicPlaying) {
+                audio.pause();
+                document.getElementById('music-btn').innerHTML = `
+            <i class="fa-solid fa-play"></i>
+            <span class="ml-3">PUTAR LAGU PERNIKAHAN</span>
+        `;
+            } else {
+                audio.play();
+                document.getElementById('music-btn').innerHTML = `
+            <i class="fa-solid fa-pause"></i>
+            <span class="ml-3">PAUSE</span>
+        `;
+            }
+
+            musicPlaying = !musicPlaying;
+        }
+
+        // ================== LOAD DATA UTAMA ==================
+        async function loadData() {
+            try {
+                const res = await fetch(SCRIPT_URL);
+                const data = await res.json();
+
+                // Hero
+                document.getElementById('nama-hero').innerHTML = `${data.nama_wanita || 'Jelita'} &amp; ${data.nama_pria || 'Ganteng'}`;
+                document.getElementById('tanggal-hero').textContent = formatDate(data.tanggal);
+
+                // Foto Pengantin
+                document.getElementById('foto-pria').src = data.foto_pria || 'https://picsum.photos/id/64/600/600';
+                document.getElementById('foto-wanita').src = data.foto_wanita || 'https://picsum.photos/id/1011/600/600';
+
+                // Detail Acara
+                document.getElementById('tanggal-acara').textContent = formatDate(data.tanggal);
+                document.getElementById('waktu-acara').textContent = formatDate(data.waktu) || '19:00 WIB';
+                document.getElementById('lokasi-nama').textContent = data.lokasi_nama || 'Lokasi Acara';
+                document.getElementById('alamat').textContent = data.alamat || '';
+
+
+
+                // Maps
+                const mapContainer = document.getElementById('map-container');
+                if (mapContainer && data.maps_embed) {
+                    mapContainer.innerHTML = `<iframe width="100%" height="500" style="border:0" loading="lazy" allowfullscreen src="${data.maps_embed}"></iframe>`;
+                }
+
+                // Musik
+                if (data.musik_url) {
+                    audio.src = data.musik_url;
+                }
+
+
+                // ================== GALLERY FLEKSIBEL ==================
+                const grid = document.getElementById('gallery-grid');
+                if (grid) {
+                    grid.innerHTML = '';
+
+                    const allGalleryUrls = Array.isArray(data.foto_gallery) ? data.foto_gallery : [];
+
+                    if (allGalleryUrls.length === 0) {
+                        grid.innerHTML = `<p class="col-span-full text-center text-[#d4af77]/60 py-12">Galeri foto belum ditambahkan</p>`;
+                    } else {
+                        allGalleryUrls.forEach((url) => {
+                            if (!url) return;
+
+                            const div = document.createElement('div');
+                            div.className = 'aspect-square rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition';
+                            div.innerHTML = `
+        <img src="${url}" 
+             class="w-full h-full object-cover hover:scale-110 transition duration-500" 
+             alt="Gallery Photo">
+      `;
+
+                            // Klik untuk buka modal slider
+                            div.onclick = () => showModal(url, allGalleryUrls);
+
+                            grid.appendChild(div);
+                        });
+                    }
+                }
+                // Countdown
+                startCountdown(data.countdown_date || data.tanggal);
+
+                // Ucapan Tamu
+                renderUcapan(data.ucapan_tamu || []);
+
+            } catch (e) {
+                console.error('Error load data:', e);
+                // alert('Gagal memuat data. Cek koneksi atau URL Apps Script.');
+            }
+        }
+
+        // ================== AUTO REFRESH UCAPAN SETIAP 30 DETIK ==================
+        function startUcapanRefresh() {
+            setInterval(async () => {
+                try {
+                    const res = await fetch(SCRIPT_URL);
+                    const data = await res.json();
+                    renderUcapan(data.ucapan_tamu || []);
+                } catch (e) {
+                    console.error('Gagal refresh ucapan:', e);
+                }
+            }, 30000); // 30 detik
+        }
+
+        // ================== RENDER UCAPAN ==================
+        function renderUcapan(ucapanList) {
+            const container = document.getElementById('ucapan-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            if (ucapanList.length === 0) {
+                container.innerHTML = `<p class="text-center text-[#d4af77]/70 py-12">Belum ada ucapan. Jadilah yang pertama! 💕</p>`;
+                return;
+            }
+
+            const weddingIcons = ['💌', '❤️', '💕', '💖', '🌸', '🕊️', '✨', '💍', '🥂', '🌷', '💐', '🤍', '🎀', '🦢'];
+
+            ucapanList.forEach(item => {
+                const randomIcon = weddingIcons[Math.floor(Math.random() * weddingIcons.length)];
+
+                const div = document.createElement('div');
+                div.className = 'bg-[#1a140f] p-7 rounded-3xl border border-[#d4af77]/20 mb-6 last:mb-0';
+
+                div.innerHTML = `
+      <div class="flex items-start gap-4 mb-5">
+        <div class="w-14 h-14 bg-[#d4af77]/10 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 mt-1">
+          ${randomIcon}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-medium text-[#f5f0e8]">${item.nama}</p>
+          <p class="text-xs text-[#d4af77]/60">${item.timestamp}</p>
+        </div>
+      </div>
+      
+      <!-- Batasan ketat hanya 6 baris per ucapan -->
+      <div class="max-h-[158px] overflow-y-auto pr-4 custom-scroll leading-relaxed text-[15.5px]">
+        <p class="italic">"${item.ucapan}"</p>
+      </div>
+    `;
+                container.appendChild(div);
+            });
+        }
+
+        // Fungsi popup sukses dengan confetti
+        function showSuccessPopup() {
+            // Buat popup
+            const popup = document.createElement('div');
+            popup.className = 'fixed inset-0 bg-black/80 flex items-center justify-center z-[9999]';
+            popup.innerHTML = `
+    <div class="bg-[#1a140f] border border-[#d4af77] rounded-3xl p-10 max-w-xs md:max-w-sm w-full text-center relative">
+      <button onclick="this.closest('.fixed').remove()" 
+              class="absolute top-4 right-4 text-[#d4af77] text-2xl hover:text-white">✕</button>
+      
+      <div class="text-6xl mb-6">🎉</div>
+      <h3 class="text-2xl font-medium title-font mb-3">Terima Kasih!</h3>
+      <p class="text-[#d4af77] mb-8">RSVP & ucapan Anda sudah tercatat dengan baik.<br>Kami sangat menantikan kehadiran Anda.</p>
+      
+      <button onclick="this.closest('.fixed').remove()" 
+              class="w-full py-4 bg-[#d4af77] text-[#0f0a05] font-medium rounded-2xl hover:bg-[#c19a6b] transition">
+        Tutup
+      </button>
+    </div>
+  `;
+            document.body.appendChild(popup);
+
+            // Jalankan confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // Confetti tambahan sedikit demi sedikit
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+            }, 300);
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+            }, 600);
+        }
+
+        // Update bagian form submit (ganti seluruh event listener RSVP)
+        document.getElementById('rsvp-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Mengirim...';
+            btn.disabled = true;
+
+            const data = {
+                nama: document.getElementById('nama').value.trim(),
+                wa: document.getElementById('wa').value.trim(),
+                kehadiran: document.getElementById('kehadiran').value,
+                jumlah: document.getElementById('jumlah').value || 1,
+                ucapan: document.getElementById('ucapan').value.trim()
+            };
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+
+                if (result.status === 'success') {
+                    this.reset();
+                    showSuccessPopup();                    // ← Popup baru + confetti
+                    // Refresh ucapan
+                    const freshRes = await fetch(SCRIPT_URL);
+                    const freshData = await freshRes.json();
+                    renderUcapan(freshData.ucapan_tamu || []);
+                } else {
+                    alert('Terjadi kesalahan: ' + (result.message || 'Silakan coba lagi'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Gagal mengirim data. Coba lagi nanti.');
+            }
+
+            btn.textContent = originalText;
+            btn.disabled = false;
+        });
+
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+
+            // Ubah icon hamburger ke X
+            if (!mobileMenu.classList.contains('hidden')) {
+                hamburger.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+            } else {
+                hamburger.innerHTML = `<i class="fa-solid fa-bars"></i>`;
+            }
+        });
+
+        function openInvitation() {
+            const cover = document.getElementById('cover');
+
+            cover.style.opacity = '0';
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 500);
+
+            // AUTOPLAY MUSIK
+            if (audio.src) {
+                audio.play().then(() => {
+                    musicPlaying = true;
+
+                    document.getElementById('music-btn').innerHTML = `
+                <i class="fa-solid fa-pause"></i>
+                <span class="ml-3">PAUSE</span>
+            `;
+                }).catch(() => {
+                    console.log("Autoplay diblok, user harus klik tombol musik");
+                });
+            }
+        }
+
+
+        // ================== INIT ==================
+        window.onload = function () {
+            loadData();           // Load pertama kali
+            startUcapanRefresh(); // Mulai auto refresh ucapan setiap 30 detik
+            renderUcapan([]);     // Render ucapan awal (kosong)
+        };
+    </script>
+</body>
+
+</html>
